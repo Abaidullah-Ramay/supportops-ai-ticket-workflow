@@ -42,9 +42,13 @@ jobs:
       - name: API smoke test
         run: |
           uv run supportops seed
-          uv run supportops serve > "$RUNNER_TEMP/api.log" 2>&1 &
+          # Run the venv binary directly (not `uv run`) and stop it afterwards: a lingering
+          # `uv run` process holds the uv cache lock and breaks setup-uv's post-job cache prune.
+          .venv/bin/supportops serve > "$RUNNER_TEMP/api.log" 2>&1 &
+          API_PID=$!
+          trap 'kill $API_PID 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8101/readyz && break; sleep 1; done
-          uv run python scripts/smoke.py
+          .venv/bin/python scripts/smoke.py
 
   frontend:
     runs-on: ubuntu-latest

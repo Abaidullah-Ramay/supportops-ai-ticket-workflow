@@ -12,7 +12,7 @@ Living implementation log. Dates are local build dates.
 - [x] M6 Delivery: checks from a clean copy, smoke, eval, Docker/Compose files, CI, README, CASE_STUDY, DEPLOYMENT, final review
 - [x] Docker build/run verified locally (2026-12-22, after user authorization)
 - [x] Live Claude smoke test and evaluation (dev, then holdout once), user-approved, about $1.45 estimated
-- [ ] **Pending:** first CI run after the repo is pushed
+- [x] Pushed to GitHub (user-approved), and the first CI run was checked (see the progress log)
 
 ## Environment observed (2026-12-22)
 
@@ -66,6 +66,12 @@ Living implementation log. Dates are local build dates.
   failed runs. The run exposed an eval-scorer bug: negated "don't send card numbers" was
   counted as asking for a secret. I fixed the scorer, added 7 tests, and added
   `supportops rescore` (offline, no API calls) plus 2 integration tests. Prompts unchanged.
+- Pushed to `github.com/Abaidullah-Ramay/supportops-ai-ticket-workflow` (public, user-approved).
+  First CI run: every check step passed (lint, format, mypy, tests, dataset reproducibility,
+  fixture eval, API smoke, and the frontend lint/typecheck/build). The backend job was still
+  marked failed because setup-uv's post-job cache prune timed out: the smoke step left a
+  `uv run` server holding the uv cache lock. The workflow now runs the venv binary directly
+  and stops the server when the step exits.
 
 ## Verified commands and results (2026-12-22)
 
@@ -86,5 +92,5 @@ Living implementation log. Dates are local build dates.
 
 ## Not verified / pending
 
-- **GitHub Actions:** workflow written, not run (repo not pushed; no Git repository was
-  created, by instruction).
+- Live evaluation has been run once. Run-to-run variance is unmeasured.
+- Nothing is deployed. The Docker images run locally only.

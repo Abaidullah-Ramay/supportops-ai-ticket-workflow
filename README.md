@@ -244,7 +244,8 @@ docs/              architecture, evaluation, case study, deployment, build log
 - **Single process, SQLite.** Background work runs in an in-process thread pool; scaling
   out would need a shared database and a job queue.
 - The Docker images were built and run locally (both containers healthy, smoke test passed;
-  see docs/DEPLOYMENT.md). The CI workflow runs only after the repository is pushed.
+  see docs/DEPLOYMENT.md). GitHub Actions runs the fixture-mode checks on every push. It
+  never makes live model calls.
 
 ## License
 
