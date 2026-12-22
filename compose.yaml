@@ -1,0 +1,32 @@
+# Local clean-start stack. Ports are published on loopback only.
+#   docker compose up --build
+# Fixture mode needs no credentials. For live mode see docs/DEPLOYMENT.md.
+name: supportops-01
+
+services:
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SUPPORTOPS_API_HOST: 0.0.0.0
+      SUPPORTOPS_RUNTIME_DIR: /app/runtime
+    ports:
+      - "127.0.0.1:8101:8101"
+    volumes:
+      - supportops-runtime:/app/runtime
+
+  ui:
+    build:
+      context: ./frontend
+      args:
+        API_BASE_URL: http://api:8101
+    ports:
+      - "127.0.0.1:3101:3101"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  supportops-runtime:

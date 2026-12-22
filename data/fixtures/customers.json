@@ -1,0 +1,82 @@
+[
+  {
+    "account_status": "active",
+    "company": "Juniper Fieldwork Studio",
+    "contact_name": "Priya Raman",
+    "email": "priya@juniper-fieldwork.example",
+    "id": "CUS-001",
+    "plan": "team",
+    "region": "EU",
+    "seats": 12
+  },
+  {
+    "account_status": "active",
+    "company": "Bramble & Co Accounting",
+    "contact_name": "Daniel Okafor",
+    "email": "daniel@bramble-accounting.example",
+    "id": "CUS-002",
+    "plan": "business",
+    "region": "UK",
+    "seats": 45
+  },
+  {
+    "account_status": "active",
+    "company": "Pixel Harbor Design",
+    "contact_name": "Mei Lin",
+    "email": "mei@pixelharbor.example",
+    "id": "CUS-003",
+    "plan": "starter",
+    "region": "APAC",
+    "seats": 3
+  },
+  {
+    "account_status": "active",
+    "company": "Otterline Logistics",
+    "contact_name": "Sofia Brandt",
+    "email": "sofia@otterline.example",
+    "id": "CUS-004",
+    "plan": "business",
+    "region": "EU",
+    "seats": 120
+  },
+  {
+    "account_status": "active",
+    "company": "Quillmark Legal Services",
+    "contact_name": "Tomás Varga",
+    "email": "tomas@quillmark.example",
+    "id": "CUS-005",
+    "plan": "team",
+    "region": "NA",
+    "seats": 18
+  },
+  {
+    "account_status": "past_due",
+    "company": "Sundial Fitness Collective",
+    "contact_name": "Ama Mensah",
+    "email": "ama@sundial-fitness.example",
+    "id": "CUS-006",
+    "plan": "starter",
+    "region": "NA",
+    "seats": 2
+  },
+  {
+    "account_status": "active",
+    "company": "Cobalt Ridge Consulting",
+    "contact_name": "Lukas Meyer",
+    "email": "lukas@cobaltridge.example",
+    "id": "CUS-007",
+    "plan": "team",
+    "region": "EU",
+    "seats": 9
+  },
+  {
+    "account_status": "active",
+    "company": "Marigold Tutoring",
+    "contact_name": "Grace Adeyemi",
+    "email": "grace@marigold-tutoring.example",
+    "id": "CUS-008",
+    "plan": "starter",
+    "region": "UK",
+    "seats": 1
+  }
+]

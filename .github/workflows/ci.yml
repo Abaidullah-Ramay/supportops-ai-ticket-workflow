@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # CI never calls a live model: the live suite skips without this flag.
+      SUPPORTOPS_PROVIDER: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.5"
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check src tests scripts
+      - name: Format
+        run: uv run ruff format --check src tests scripts
+      - name: Type check
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest -q -rs
+      - name: Dataset is reproducible
+        run: |
+          uv run supportops generate-data
+          git diff --exit-code -- data/fixtures
+      - name: Fixture evaluation (dev + holdout)
+        run: uv run supportops evaluate --split all --out "$RUNNER_TEMP/eval"
+      - name: API smoke test
+        run: |
+          uv run supportops seed
+          uv run supportops serve > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8101/readyz && break; sleep 1; done
+          uv run python scripts/smoke.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

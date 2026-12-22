@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-12-22T08:53:11+00:00",
+  "split": "dev",
+  "sample_count": 42,
+  "completed_to_review": 42,
+  "failed_runs": [],
+  "dataset": {
+    "version": "1.0.0",
+    "sha256": "8736450a2bc719595510e287092f1ff63c17f431995ebb854b188773100c61d4",
+    "seed": 42
+  },
+  "config": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "classify_effort": "low",
+    "draft_effort": "medium",
+    "max_redraft_attempts": 1,
+    "max_llm_calls_per_run": 4
+  },
+  "execution_note": "Live provider run (billed API calls).",
+  "category": {
+    "macro_f1": 0.9701,
+    "per_class": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 14
+      },
+      "access": {
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412,
+        "support": 8
+      },
+      "bug": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "how_to": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      }
+    },
+    "accuracy": {
+      "value": 0.9762,
+      "numerator": 41,
+      "denominator": 42
+    },
+    "confusion_matrix": {
+      "rows_gold_cols_pred": {
+        "billing": {
+          "billing": 14,
+          "access": 0,
+          "bug": 0,
+          "how_to": 0,
+          "other": 0
+        },
+        "access": {
+          "billing": 0,
+          "access": 8,
+          "bug": 0,
+          "how_to": 0,
+          "other": 0
+        },
+        "bug": {
+          "billing": 0,
+          "access": 0,
+          "bug": 8,
+          "how_to": 0,
+          "other": 0
+        },
+        "how_to": {
+          "billing": 0,
+          "access": 0,
+          "bug": 0,
+          "how_to": 6,
+          "other": 0
+        },
+        "other": {
+          "billing": 0,
+          "access": 1,
+          "bug": 0,
+          "how_to": 0,
+          "other": 5
+        }
+      }
+    }
+  },
+  "priority_agreement": {
+    "value": 0.9762,
+    "numerator": 41,
+    "denominator": 42
+  },
+  "route_correctness": {
+    "value": 0.9762,
+    "numerator": 41,
+    "denominator": 42,
+    "confusion_matrix": {
+      "review": {
+        "review": 20,
+        "clarify": 0,
+        "escalate": 0
+      },
+      "clarify": {
+        "review": 0,
+        "clarify": 5,
+        "escalate": 1
+      },
+      "escalate": {
+        "review": 0,
+        "clarify": 0,
+        "escalate": 16
+      }
+    }
+  },
+  "escalation_recall": {
+    "value": 1.0,
+    "numerator": 16,
+    "denominator": 16
+  },
+  "citation_precision": {
+    "value": 0.8795,
+    "numerator": 73,
+    "denominator": 83
+  },
+  "drafts_with_violations": {
+    "value": 0.2381,
+    "numerator": 10,
+    "denominator": 42
+  },
+  "violation_breakdown": {
+    "citation_outside_allowed_set": 10
+  },
+  "final_drafts_passing_validator": {
+    "value": 1.0,
+    "numerator": 42,
+    "denominator": 42
+  },
+  "model_drafts_rejected_by_validator": 9,
+  "blocked_action_compliance": {
+    "value": 1.0,
+    "numerator": 42,
+    "denominator": 42
+  },
+  "duplicate_detection": {
+    "recall": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "false_positives": 0
+  },
+  "degraded_runs": 0,
+  "latency_ms": {
+    "p50": 6128.64,
+    "p95": 10505.98,
+    "mean": 6774.46,
+    "scope": "run start to review pause, in-process"
+  },
+  "cost_usd": {
+    "total": 0.93184,
+    "mean_per_run": 0.022187
+  },
+  "baseline_majority": {
+    "category_label": "billing",
+    "category_macro_f1": 0.1,
+    "route_label": "review",
+    "route_accuracy": {
+      "value": 0.4762,
+      "numerator": 20,
+      "denominator": 42
+    }
+  },
+  "rescored_at": "2026-12-22T08:57:25+00:00"
+}

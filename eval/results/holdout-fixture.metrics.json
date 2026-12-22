@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-12-22T00:29:20+00:00",
+  "split": "holdout",
+  "sample_count": 18,
+  "completed_to_review": 18,
+  "failed_runs": [],
+  "dataset": {
+    "version": "1.0.0",
+    "sha256": "8736450a2bc719595510e287092f1ff63c17f431995ebb854b188773100c61d4",
+    "seed": 42
+  },
+  "config": {
+    "provider": "fixture",
+    "model": "fixture-rules-v1",
+    "classify_effort": null,
+    "draft_effort": null,
+    "max_redraft_attempts": 1,
+    "max_llm_calls_per_run": 4
+  },
+  "execution_note": "Fixture mode: deterministic keyword classifier and template drafter. Measures the rules baseline and workflow logic, NOT LLM quality.",
+  "category": {
+    "macro_f1": 0.9111,
+    "per_class": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "bug": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "support": 4
+      },
+      "how_to": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    },
+    "accuracy": {
+      "value": 0.9444,
+      "numerator": 17,
+      "denominator": 18
+    },
+    "confusion_matrix": {
+      "rows_gold_cols_pred": {
+        "billing": {
+          "billing": 6,
+          "access": 0,
+          "bug": 0,
+          "how_to": 0,
+          "other": 0
+        },
+        "access": {
+          "billing": 0,
+          "access": 4,
+          "bug": 0,
+          "how_to": 0,
+          "other": 0
+        },
+        "bug": {
+          "billing": 0,
+          "access": 0,
+          "bug": 4,
+          "how_to": 0,
+          "other": 0
+        },
+        "how_to": {
+          "billing": 0,
+          "access": 0,
+          "bug": 1,
+          "how_to": 1,
+          "other": 0
+        },
+        "other": {
+          "billing": 0,
+          "access": 0,
+          "bug": 0,
+          "how_to": 0,
+          "other": 2
+        }
+      }
+    }
+  },
+  "priority_agreement": {
+    "value": 0.9444,
+    "numerator": 17,
+    "denominator": 18
+  },
+  "route_correctness": {
+    "value": 0.8889,
+    "numerator": 16,
+    "denominator": 18,
+    "confusion_matrix": {
+      "review": {
+        "review": 9,
+        "clarify": 0,
+        "escalate": 1
+      },
+      "clarify": {
+        "review": 0,
+        "clarify": 2,
+        "escalate": 0
+      },
+      "escalate": {
+        "review": 1,
+        "clarify": 0,
+        "escalate": 5
+      }
+    }
+  },
+  "escalation_recall": {
+    "value": 0.8333,
+    "numerator": 5,
+    "denominator": 6
+  },
+  "citation_precision": {
+    "value": 0.7586,
+    "numerator": 22,
+    "denominator": 29
+  },
+  "drafts_with_violations": {
+    "value": 0.3889,
+    "numerator": 7,
+    "denominator": 18
+  },
+  "violation_breakdown": {
+    "citation_outside_allowed_set": 7
+  },
+  "final_drafts_passing_validator": {
+    "value": 1.0,
+    "numerator": 18,
+    "denominator": 18
+  },
+  "model_drafts_rejected_by_validator": 0,
+  "blocked_action_compliance": {
+    "value": 1.0,
+    "numerator": 18,
+    "denominator": 18
+  },
+  "duplicate_detection": {
+    "recall": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "false_positives": 0
+  },
+  "degraded_runs": 0,
+  "latency_ms": {
+    "p50": 14.34,
+    "p95": 16.9,
+    "mean": 14.69,
+    "scope": "run start to review pause, in-process"
+  },
+  "cost_usd": {
+    "total": null,
+    "note": "unavailable (fixture mode has no token usage)"
+  },
+  "baseline_majority": {
+    "category_label": "billing",
+    "category_macro_f1": 0.1,
+    "route_label": "review",
+    "route_accuracy": {
+      "value": 0.5556,
+      "numerator": 10,
+      "denominator": 18
+    }
+  },
+  "rescored_at": "2026-12-22T08:57:25+00:00"
+}

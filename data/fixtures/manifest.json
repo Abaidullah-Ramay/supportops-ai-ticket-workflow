@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "customers": 8,
+    "policy_documents": 12,
+    "policy_sections": 42,
+    "splits": {
+      "dev": 42,
+      "holdout": 18
+    },
+    "tickets": 60
+  },
+  "dataset_sha256": "8736450a2bc719595510e287092f1ff63c17f431995ebb854b188773100c61d4",
+  "dataset_version": "1.0.0",
+  "files": {
+    "customers.json": "e50df3c9dd44e8230f3c876aea2c0212a58d497e78189a25f39e82599fd6147a",
+    "labels.jsonl": "f59af0db4d413bd2183646d68199945ea4d1820d53c6c1b1f73a562879f04e69",
+    "policies.json": "757560e76684056c5d996db849ef2c3ecd40bbc5ae7f6560047e4c7b5181a988",
+    "tickets.jsonl": "9c3687ee9248c29d7c800209061057cd16919184349e2cf36ce04466a562d5a4"
+  },
+  "notice": "All data is fictional and generated for demonstration. No real customers or PII.",
+  "policy_version": "2026.03-v1",
+  "reference_time": "2026-03-02T09:00:00+00:00",
+  "seed": 42
+}
